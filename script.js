@@ -65,8 +65,7 @@
   }
 
   // ---------- Contact form: opens the visitor's email app ----------
-  // TODO: replace with your real address (also update the mailto links in index.html).
-  var CONTACT_EMAIL = 'your.email@example.com';
+  var CONTACT_EMAIL = 'shubhamdevelopsapp@gmail.com';
   var form = document.getElementById('contact-form');
   if (form) {
     form.addEventListener('submit', function (e) {
