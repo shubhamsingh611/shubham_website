@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shubham Singh — Senior Android Developer</title>
+<meta name="description" content="Shubham Singh, Senior Android Developer in Delhi NCR. Native Android with Kotlin and Java, MVVM and Clean Architecture.">
+<script>try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="pf pf-dark" id="app" style="position: relative; width: 100%; overflow: hidden; background: var(--bg); color: var(--fg); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.6">
+
+<!-- ============ NAVIGATION ============ -->
+<header class="site-header" style="position: sticky; top: 0; z-index: 5; padding: 0 var(--s-padX); background: var(--nav); border-bottom: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto; height: var(--s-navH); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" aria-label="Shubham Singh, home" style="display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none">
+<span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.04em; line-height: 1"><span style="color: var(--fg)">S</span><span style="color: var(--accent); margin-left: -1px">S</span></span>
+<span style="display: flex; flex-direction: column; line-height: 1.2">
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em">Shubham Singh</span>
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: var(--fg-3)">Android Engineer</span>
+</span>
+</a>
+<div class="only-wide">
+<nav aria-label="Primary" style="display: flex; align-items: center; gap: 2px">
+<a href="#top" aria-current="page" style="padding: 8px 14px; border-radius: 8px; background: var(--surface-2); font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none">Home</a>
+<a href="#about" style="padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--fg-2); text-decoration: none">About</a>
+<a href="#experience" style="padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--fg-2); text-decoration: none">Experience</a>
+<a href="#projects" style="padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--fg-2); text-decoration: none">Projects</a>
+<a href="#skills" style="padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--fg-2); text-decoration: none">Skills</a>
+<a href="#contact" style="padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: var(--fg-2); text-decoration: none">Contact</a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<div role="group" aria-label="Color theme" style="display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2)">
+<button type="button" aria-label="Light theme" class="theme-btn" data-set-theme="light" aria-pressed="false" style="width: var(--s-swBtn); height: var(--s-swBtn); padding: 0; border: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></button>
+<button type="button" aria-label="Dark theme" class="theme-btn" data-set-theme="dark" aria-pressed="false" style="width: var(--s-swBtn); height: var(--s-swBtn); padding: 0; border: 0; border-radius: 999px; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+</div>
+<div class="only-wide">
+<a href="#resume" style="height: 40px; padding: 0 16px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--surface); color: var(--fg); font-size: 14px; font-weight: 500; text-decoration: none">Resume <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></a>
+</div>
+<div class="only-compact">
+<button type="button" id="menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" style="width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 1px solid var(--border-2); background: var(--surface); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"></path><path d="M4 16h16"></path></svg></button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" style="position: relative; padding: var(--s-heroTop) var(--s-padX) var(--s-heroBottom); overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 70% 65% at 72% 42%, #000 20%, transparent 75%); pointer-events: none"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-heroGap)">
+
+<div style="flex: 1 1 520px; max-width: 640px; min-width: 0; display: flex; flex-direction: column">
+<div style="align-self: flex-start; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 10px; border-radius: 999px; border: 1px solid var(--accent-line); background: var(--accent-soft); font-size: 13px; font-weight: 500; color: var(--fg)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft)"></span>Open to opportunities</div>
+<h1 style="margin: 28px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--s-h1); line-height: 1.02; letter-spacing: -0.035em; color: var(--fg); text-wrap: balance">Building Reliable, High-Performance <span style="color: var(--accent)">Android</span> Experiences.</h1>
+<p style="margin: 28px 0 0; max-width: 580px; font-size: var(--s-lead); line-height: 1.65; color: var(--fg-2); text-wrap: pretty">I'm Shubham Singh, a Senior Android Developer specializing in native Android development with Kotlin and Java. I build scalable, user-focused mobile applications with a strong emphasis on performance, clean architecture, and maintainable code.</p>
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#projects" style="flex: var(--s-ctaFlex); height: 50px; padding: 0 22px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600; text-decoration: none">View Projects <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a href="#resume" style="flex: var(--s-ctaFlex); height: 50px; padding: 0 22px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--surface); color: var(--fg); font-size: 15px; font-weight: 500; text-decoration: none">Download Resume <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></a>
+</div>
+<dl style="margin: 44px 0 0; padding-top: 24px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 20px 24px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<dt style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Role</dt>
+<dd style="margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--fg)">Senior Android Developer</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<dt style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Based in</dt>
+<dd style="margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--fg)">Delhi NCR, India</dd>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<dt style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Experience</dt>
+<dd style="margin: 0; font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--fg)">5+ years</dd>
+</div>
+</dl>
+</div>
+
+<div style="flex: 1 1 500px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; flex: none; width: var(--s-visW); height: var(--s-visH)">
+<div style="position: absolute; left: 0; top: 0; width: 500px; height: 600px; transform: scale(var(--s-visScale)); transform-origin: 0 0">
+<div aria-hidden="true" style="position: absolute; left: 48px; top: 64px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 68%)"></div>
+<div aria-hidden="true" style="position: absolute; left: 78px; top: 94px; width: 380px; height: 380px; border-radius: 50%; border: 1px solid var(--border)"></div>
+<div aria-hidden="true" style="position: absolute; left: 8px; top: 24px; width: 520px; height: 520px; border-radius: 50%; border: 1px dashed var(--border)"></div>
+<span aria-hidden="true" style="position: absolute; left: 39px; top: 150px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent)"></span>
+<span aria-hidden="true" style="position: absolute; left: 442px; top: 215px; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--fg-3); background: var(--bg)"></span>
+
+<!-- phone -->
+<div aria-hidden="true" style="position: absolute; left: 140px; top: 16px; width: 256px; height: 536px; padding: 7px; border-radius: 42px; background: var(--device); border: 1px solid var(--device-edge); box-shadow: var(--shadow-lg)">
+<div style="position: relative; width: 100%; height: 100%; border-radius: 35px; overflow: hidden; background: var(--screen)">
+<span style="position: absolute; left: 50%; top: 11px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #050606"></span>
+<div style="padding: 34px 14px 0; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 9px">
+<span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: 'Instrument Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: -0.03em">SS</span>
+<div style="display: flex; flex-direction: column; line-height: 1.25">
+<span style="font-size: 12px; font-weight: 600; color: var(--fg)">Shubham Singh</span>
+<span style="font-size: 10px; color: var(--fg-3)">Portfolio</span>
+</div>
+</div>
+<span style="width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--screen-line); color: var(--fg-2); display: flex; align-items: center; justify-content: center"><svg class="ic" width="14" height="14" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+</div>
+<div style="margin-top: 16px; padding: 14px; border-radius: 16px; background: var(--accent); color: var(--accent-ink)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8">Now building</div>
+<div style="margin-top: 6px; font-family: 'Instrument Sans', sans-serif; font-size: 15px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em">Reliable Android apps in Kotlin</div>
+<div style="margin-top: 12px; display: flex; gap: 6px">
+<span style="padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,0.14); font-size: 9.5px; font-weight: 500">Kotlin</span>
+<span style="padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,0.14); font-size: 9.5px; font-weight: 500">Compose</span>
+<span style="padding: 3px 8px; border-radius: 999px; background: rgba(0,0,0,0.14); font-size: 9.5px; font-weight: 500">MVVM</span>
+</div>
+</div>
+<div style="margin-top: 18px; display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-size: 12px; font-weight: 600; color: var(--fg)">Selected work</span>
+<span style="font-size: 10px; font-weight: 500; color: var(--accent)">See all</span>
+</div>
+<div style="margin-top: 10px; border-radius: 14px; border: 1px solid var(--screen-line); background: var(--screen-card); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--screen-line)">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 9px; overflow: hidden; display: flex"><span style="flex: 1; background: #D8C3A5"></span><span style="flex: 1; background: #8FA89B"></span><span style="flex: 1; background: #3D4F63"></span></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 11.5px; font-weight: 600; color: var(--fg)">Dulux Paint App</span><span style="font-size: 9.5px; color: var(--fg-3)">Android · Kotlin · Java</span></div>
+<svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="color: var(--fg-3)"><path d="M9 6l6 6-6 6"></path></svg>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--screen-line)">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--tile-blue); color: var(--blue); display: flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 11.5px; font-weight: 600; color: var(--fg)">Vision experiment</span><span style="font-size: 9.5px; color: var(--fg-3)">OpenCV · Android</span></div>
+<svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="color: var(--fg-3)"><path d="M9 6l6 6-6 6"></path></svg>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; padding: 10px 12px">
+<span style="flex: none; width: 34px; height: 34px; border-radius: 9px; background: var(--tile-violet); color: var(--violet); display: flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7l10-5z"></path><path d="M2 12l10 5 10-5"></path><path d="M2 17l10 5 10-5"></path></svg></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 11.5px; font-weight: 600; color: var(--fg)">Cross-platform app</span><span style="font-size: 9.5px; color: var(--fg-3)">Flutter · FlutterFlow</span></div>
+<svg class="ic" width="12" height="12" viewBox="0 0 24 24" style="color: var(--fg-3)"><path d="M9 6l6 6-6 6"></path></svg>
+</div>
+</div>
+<div style="margin-top: 14px; display: flex; gap: 6px; overflow: hidden">
+<span style="flex: none; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--screen-line); font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--fg-2)">Coroutines</span>
+<span style="flex: none; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--screen-line); font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--fg-2)">Retrofit</span>
+<span style="flex: none; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--screen-line); font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--fg-2)">Firebase</span>
+<span style="flex: none; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--screen-line); font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--fg-2)">Dagger</span>
+</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 58px; padding: 0 8px 4px; display: flex; align-items: center; justify-content: space-around; background: var(--screen-card); border-top: 1px solid var(--screen-line)">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; font-weight: 600; color: var(--accent)"><span style="width: 44px; height: 24px; border-radius: 999px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1v-9z"></path></svg></span>Home</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; font-weight: 500; color: var(--fg-3)"><span style="width: 44px; height: 24px; display: flex; align-items: center; justify-content: center"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg></span>Work</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; font-weight: 500; color: var(--fg-3)"><span style="width: 44px; height: 24px; display: flex; align-items: center; justify-content: center"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg></span>Stack</span>
+<span style="display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 9px; font-weight: 500; color: var(--fg-3)"><span style="width: 44px; height: 24px; display: flex; align-items: center; justify-content: center"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span>Contact</span>
+</div>
+</div>
+</div>
+
+<!-- floating: sync status -->
+<div aria-hidden="true" style="position: absolute; right: 0; top: 120px; width: 188px; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow)">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="15" height="15" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<div style="min-width: 0; display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-size: 12px; font-weight: 600; color: var(--fg)">Offline data synced</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--fg-3)">Local cache up to date</span>
+</div>
+</div>
+
+<!-- floating: code card -->
+<div aria-hidden="true" style="position: absolute; left: 0; top: 344px; width: 236px; border-radius: 12px; border: 1px solid var(--border); background: var(--code-bg); box-shadow: var(--shadow); overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--fg-3)"><span>HomeScreen.kt</span><span style="color: var(--accent)">Kotlin</span></div>
+<div style="padding: 12px; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.7; color: var(--fg-2)">
+<div style="white-space: pre"><span style="color: var(--c-type)">@Composable</span></div>
+<div style="white-space: pre"><span style="color: var(--c-key)">fun </span><span style="color: var(--c-fn)">Home</span>(vm: <span style="color: var(--c-type)">HomeViewModel</span>) {</div>
+<div style="white-space: pre; padding-left: 2ch"><span style="color: var(--c-key)">val </span>ui <span style="color: var(--c-key)">by </span>vm.state</div>
+<div style="white-space: pre; padding-left: 4ch">.<span style="color: var(--c-fn)">collectAsStateWithLifecycle</span>()</div>
+<div style="white-space: pre; padding-left: 2ch"><span style="color: var(--c-fn)">ProjectList</span>(ui.projects)</div>
+<div style="white-space: pre">}</div>
+</div>
+</div>
+
+<!-- dimension annotation -->
+<div aria-hidden="true" style="position: absolute; left: 140px; top: 572px; width: 256px; height: 12px; display: flex; align-items: center">
+<span style="width: 1px; height: 12px; background: var(--border-2)"></span>
+<span style="flex: 1; height: 1px; background: var(--border-2)"></span>
+<span style="width: 1px; height: 12px; background: var(--border-2)"></span>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 140px; top: 569px; width: 256px; display: flex; justify-content: center"><span style="padding: 0 8px; background: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-3)">Jetpack Compose · Material 3</span></div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ============ WORKED AT STRIP ============ -->
+<div style="padding: 0 var(--s-padX); background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 26px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 48px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Where I've worked</span>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 36px">
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: var(--s-stripName); font-weight: 600; letter-spacing: -0.02em; color: var(--fg-2)">Fifty Five Technologies</span>
+<span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 50%; background: var(--border-2)"></span>
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: var(--s-stripName); font-weight: 600; letter-spacing: -0.02em; color: var(--fg-2)">LTIMindtree</span>
+<span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 50%; background: var(--border-2)"></span>
+<span style="display: flex; align-items: baseline; gap: 10px; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: var(--s-stripName); font-weight: 600; letter-spacing: -0.02em; color: var(--fg-2)">AkzoNobel · Dulux<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 400; letter-spacing: 0.04em; color: var(--fg-3)">client project</span></span>
+</div>
+</div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" style="padding: var(--s-secY) var(--s-padX)">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">01</span><span>About</span><span aria-hidden="true" style="flex: 1; height: 1px; background: var(--border)"></span></div>
+<div style="margin-top: var(--s-headGap); display: flex; flex-wrap: wrap; gap: 44px 64px">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--s-statement); line-height: 1.15; letter-spacing: -0.03em; color: var(--fg); text-wrap: balance">Engineering Android apps that feel effortless to use, <span style="color: var(--fg-3)">and stay easy to change long after launch.</span></h2>
+</div>
+<div style="flex: 1.4 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: var(--fg-2); text-wrap: pretty">I'm a Senior Android Developer based in Delhi NCR with around five to six years in software development. My work centres on native Android with Kotlin and Java: building features, shaping application architecture, and integrating the APIs and services that connect an app to the rest of a product.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: var(--fg-2); text-wrap: pretty">I've delivered in professional engineering teams at LTIMindtree and Fifty Five Technologies, including work on the AkzoNobel / Dulux Paint Android application. Beyond production work, I explore Flutter, FlutterFlow, OpenCV and augmented reality.</p>
+<div style="margin-top: 20px; padding-top: 28px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">01</span>
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--fg)">Performance is a feature</span>
+<span style="font-size: 14.5px; line-height: 1.6; color: var(--fg-2)">Fast launches, smooth scrolling, and careful use of memory and network.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">02</span>
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--fg)">Architecture before features</span>
+<span style="font-size: 14.5px; line-height: 1.6; color: var(--fg-2)">Clear layers and boundaries, so a codebase can grow without friction.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">03</span>
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--fg)">Code for the next developer</span>
+<span style="font-size: 14.5px; line-height: 1.6; color: var(--fg-2)">Readable, testable code that teammates can change with confidence.</span>
+</div>
+</div>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Currently exploring</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px dashed var(--border-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Flutter</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px dashed var(--border-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">FlutterFlow</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px dashed var(--border-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">OpenCV</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px dashed var(--border-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Augmented Reality</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience" style="padding: var(--s-secY) var(--s-padX); background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">02</span><span>Experience</span><span aria-hidden="true" style="flex: 1; height: 1px; background: var(--border)"></span></div>
+<div style="margin-top: var(--s-headGap); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 48px">
+<h2 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--s-h2); line-height: 1.08; letter-spacing: -0.035em; color: var(--fg)">Where I've built.</h2>
+<a href="#resume" style="display: flex; align-items: center; gap: 8px; padding-bottom: 3px; border-bottom: 1px solid var(--border-2); font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none">Download full résumé <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></a>
+</div>
+
+<div style="margin-top: 48px; display: flex; flex-direction: column">
+
+<!-- entry: Fifty Five Technologies -->
+<div style="display: flex; gap: var(--s-railGap)">
+<div aria-hidden="true" style="flex: none; width: 20px; display: flex; flex-direction: column; align-items: center; padding-top: 34px">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft)"></span>
+<span style="flex: 1; width: 1px; margin-top: 12px; background: var(--border-2)"></span>
+</div>
+<div style="flex: 1; min-width: 0; padding-bottom: 24px">
+<article style="padding: var(--s-cardPad); border-radius: 16px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); display: flex; flex-wrap: wrap; gap: 32px 48px">
+<div style="flex: 1 1 260px; min-width: 0; max-width: 360px; display: flex; flex-direction: column; gap: 20px">
+<span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 12px; border: 1px dashed var(--border-2); background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--fg-2)">FF</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--fg)">Fifty Five Technologies</h3>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">[City, India] · [Employment type]</span>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--border)">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--border)">
+<span style="font-size: 15px; font-weight: 600; color: var(--fg)">Senior Android Developer</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">[MMM YYYY] – [Present]</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--border)">
+<span style="font-size: 15px; font-weight: 600; color: var(--fg)">Android Developer</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">[MMM YYYY] – [MMM YYYY]</span>
+</div>
+</div>
+</div>
+<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Responsibilities</div>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px 32px">
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent)"></span>Native Android feature development in Kotlin and Java</li>
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent)"></span>Application architecture with MVVM and Clean Architecture</li>
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent)"></span>REST API and Firebase integration</li>
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent)"></span>Performance optimization and code quality across releases</li>
+</ul>
+</div>
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Key achievements</div>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-3)"><span aria-hidden="true" style="flex: none; font-family: 'JetBrains Mono', monospace; color: var(--accent)">+</span>[Key achievement: an outcome you can verify, such as a metric you improved]</li>
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-3)"><span aria-hidden="true" style="flex: none; font-family: 'JetBrains Mono', monospace; color: var(--accent)">+</span>[Key achievement: scope, ownership or recognition]</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Kotlin</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Java</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">MVVM</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Retrofit</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Firebase</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Git</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- entry: LTIMindtree -->
+<div style="display: flex; gap: var(--s-railGap)">
+<div aria-hidden="true" style="flex: none; width: 20px; display: flex; flex-direction: column; align-items: center; padding-top: 34px">
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--fg-3); background: var(--bg-2)"></span>
+<span style="flex: 1; width: 1px; margin-top: 12px; background: linear-gradient(var(--border-2), transparent)"></span>
+</div>
+<div style="flex: 1; min-width: 0">
+<article style="padding: var(--s-cardPad); border-radius: 16px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); display: flex; flex-wrap: wrap; gap: 32px 48px">
+<div style="flex: 1 1 260px; min-width: 0; max-width: 360px; display: flex; flex-direction: column; gap: 20px">
+<span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 12px; border: 1px dashed var(--border-2); background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500; color: var(--fg-2)">LT</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h3 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--fg)">LTIMindtree</h3>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">[City, India] · [Employment type]</span>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid var(--border)">
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-bottom: 1px solid var(--border)">
+<span style="font-size: 15px; font-weight: 600; color: var(--fg)">Android Developer</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">[MMM YYYY] – [MMM YYYY]</span>
+</div>
+</div>
+</div>
+<div style="flex: 999 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<a href="#projects" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-2); color: var(--fg); text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent)">Client project</span>
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">AkzoNobel / Dulux Paint Application</span>
+</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--fg-2)">View project <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span>
+</a>
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Responsibilities</div>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px 32px">
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent)"></span>Feature development on a production consumer paint app</li>
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent)"></span>Store locator functionality</li>
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent)"></span>Deep linking and social sharing</li>
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; margin-top: 9px; width: 6px; height: 6px; border-radius: 2px; background: var(--accent)"></span>REST API integration and local data synchronization</li>
+</ul>
+</div>
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Key achievements</div>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-3)"><span aria-hidden="true" style="flex: none; font-family: 'JetBrains Mono', monospace; color: var(--accent)">+</span>[Key achievement: an outcome you can verify, such as a performance gain]</li>
+<li style="display: flex; gap: 12px; font-size: 15px; line-height: 1.55; color: var(--fg-3)"><span aria-hidden="true" style="flex: none; font-family: 'JetBrains Mono', monospace; color: var(--accent)">+</span>[Key achievement: a feature you owned end to end]</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Kotlin</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Java</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Android SDK</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">REST APIs</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">JSON</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" style="padding: var(--s-secY) var(--s-padX)">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">03</span><span>Projects</span><span aria-hidden="true" style="flex: 1; height: 1px; background: var(--border)"></span></div>
+<div style="margin-top: var(--s-headGap); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
+<h2 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--s-h2); line-height: 1.08; letter-spacing: -0.035em; color: var(--fg)">Selected work.</h2>
+<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6; color: var(--fg-2)">Production Android work alongside the explorations that keep my skills moving.</p>
+</div>
+
+<!-- featured project -->
+<article style="margin-top: 48px; display: flex; flex-wrap: wrap; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow); overflow: hidden">
+<div style="flex: 1 1 440px; min-width: 0; padding: var(--s-featPad); display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="display: flex; align-items: center; gap: 8px; color: var(--accent)"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent)"></span>Featured</span><span>Production Android app</span></div>
+<h3 style="margin: 18px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: var(--s-h3); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; color: var(--fg)">AkzoNobel / Dulux Paint</h3>
+<span style="margin-top: 8px; font-size: 15px; color: var(--fg-2)">Android application · Delivered with LTIMindtree</span>
+<p style="margin: 20px 0 0; font-size: 16px; line-height: 1.7; color: var(--fg-2); text-wrap: pretty">A consumer Android application for AkzoNobel's Dulux paint brand. As part of the LTIMindtree team, I built and refined native features, from finding a nearby store to sharing content, inside a live production codebase.</p>
+
+<div style="margin-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">My contributions</div>
+<ul style="margin: 14px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 10px 24px">
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--fg)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px; color: var(--accent)"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Native features in Kotlin and Java</li>
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--fg)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px; color: var(--accent)"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>REST API integration</li>
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--fg)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px; color: var(--accent)"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Local data synchronization</li>
+<li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.5; color: var(--fg)"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="margin-top: 2px; color: var(--accent)"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Performance optimization</li>
+</ul>
+
+<div style="margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Key features</div>
+<div style="margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 14.5px; font-weight: 500; color: var(--fg)"><span style="flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span>Store locator</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 14.5px; font-weight: 500; color: var(--fg)"><span style="flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></span>Deep linking</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 14.5px; font-weight: 500; color: var(--fg)"><span style="flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"></path></svg></span>Social sharing</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 14.5px; font-weight: 500; color: var(--fg)"><span style="flex: none; width: 30px; height: 30px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"></path><path d="M3 21v-5h5"></path><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"></path><path d="M21 3v5h-5"></path></svg></span>Local data sync</div>
+</div>
+
+<div style="margin-top: 28px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Technologies</div>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Kotlin</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Java</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Android SDK</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">REST APIs</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">JSON</span>
+</div>
+
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#projects" style="flex: var(--s-ctaFlex); height: 46px; padding: 0 18px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; background: var(--fg); color: var(--bg); font-size: 14.5px; font-weight: 600; text-decoration: none">View on Google Play <svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+<a href="#projects" style="flex: var(--s-ctaFlex); height: 46px; padding: 0 18px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; border: 1px solid var(--border-2); color: var(--fg-2); font-size: 14.5px; font-weight: 500; text-decoration: none">Case study <span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--fg-3)">[coming soon]</span></a>
+</div>
+</div>
+
+<div style="position: relative; flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 44px 24px 28px; background: var(--bg-2); border-style: solid; border-color: var(--border); border-width: var(--s-paneBW); overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 18px 18px"></div>
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 46%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%)"></div>
+<div aria-hidden="true" style="position: relative; flex: none; width: var(--s-projW); height: var(--s-projH)">
+<div style="position: absolute; left: 0; top: 0; width: 460px; height: 560px; transform: scale(var(--s-projScale)); transform-origin: 0 0">
+
+<!-- phone A: colours -->
+<div style="position: absolute; left: 20px; top: 20px; width: 214px; height: 448px; padding: 6px; border-radius: 34px; background: var(--device); border: 1px solid var(--device-edge); box-shadow: var(--shadow-lg)">
+<div style="position: relative; width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: var(--screen)">
+<span style="position: absolute; left: 50%; top: 10px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #050606"></span>
+<div style="padding: 30px 12px 0">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-family: 'Instrument Sans', sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--fg)">Colours</span>
+<span style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--screen-line); color: var(--fg-2); display: flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+</div>
+<div style="margin-top: 12px; display: flex; gap: 5px">
+<span style="padding: 4px 9px; border-radius: 999px; background: var(--fg); color: var(--bg); font-size: 9px; font-weight: 600">All</span>
+<span style="padding: 4px 9px; border-radius: 999px; border: 1px solid var(--screen-line); color: var(--fg-2); font-size: 9px">Warm</span>
+<span style="padding: 4px 9px; border-radius: 999px; border: 1px solid var(--screen-line); color: var(--fg-2); font-size: 9px">Cool</span>
+<span style="padding: 4px 9px; border-radius: 999px; border: 1px solid var(--screen-line); color: var(--fg-2); font-size: 9px">Neutral</span>
+</div>
+<div style="position: relative; margin-top: 12px; height: 112px; border-radius: 14px; background: #C9A27E; overflow: hidden">
+<div style="position: absolute; left: 12px; bottom: 10px; display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.08em; text-transform: uppercase; color: #3B2A1C">Colour of the week</span>
+<span style="font-family: 'Instrument Sans', sans-serif; font-size: 14px; font-weight: 600; color: #22170E">Soft Clay</span>
+</div>
+<span style="position: absolute; right: 10px; bottom: 10px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.55); color: #22170E; display: flex; align-items: center; justify-content: center"><svg class="ic" width="13" height="13" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></span>
+</div>
+<div style="margin-top: 14px; display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-size: 11px; font-weight: 600; color: var(--fg)">Explore families</span>
+<span style="font-size: 9.5px; font-weight: 500; color: var(--accent)">See all</span>
+</div>
+<div style="margin-top: 8px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<span style="height: 36px; border-radius: 9px; background: #E9DFD1; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.06)"></span>
+<span style="height: 36px; border-radius: 9px; background: #D8C3A5"></span>
+<span style="height: 36px; border-radius: 9px; background: #B98B6E"></span>
+<span style="height: 36px; border-radius: 9px; background: #A9BDB1"></span>
+<span style="height: 36px; border-radius: 9px; background: #5E7F73"></span>
+<span style="height: 36px; border-radius: 9px; background: #2F4A45"></span>
+<span style="height: 36px; border-radius: 9px; background: #CBD5DE; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.05)"></span>
+<span style="height: 36px; border-radius: 9px; background: #7D93A8"></span>
+<span style="height: 36px; border-radius: 9px; background: #3D4F63"></span>
+</div>
+</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; height: 36px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 10.5px; font-weight: 600"><svg class="ic" width="13" height="13" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg>Find a store near you</div>
+</div>
+</div>
+
+<!-- phone B: store locator -->
+<div style="position: absolute; left: 226px; top: 92px; width: 214px; height: 448px; padding: 6px; border-radius: 34px; background: var(--device); border: 1px solid var(--device-edge); box-shadow: var(--shadow-lg)">
+<div style="position: relative; width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: var(--screen)">
+<svg width="200" height="300" viewBox="0 0 200 300" style="position: absolute; left: 0; top: 0; display: block">
+<rect width="200" height="300" style="fill: var(--map)"></rect>
+<path d="M-10 214 C 40 194, 70 232, 120 208 S 190 174, 215 188 L 215 246 C 170 232, 140 266, 90 254 S 20 262, -10 266 Z" style="fill: var(--map-water)"></path>
+<rect x="118" y="44" width="60" height="62" rx="8" style="fill: var(--map-park)"></rect>
+<path d="M0 124 L200 96" style="fill: none; stroke: var(--map-road); stroke-width: 9"></path>
+<path d="M62 0 L92 300" style="fill: none; stroke: var(--map-road); stroke-width: 9"></path>
+<path d="M0 54 L200 36" style="fill: none; stroke: var(--map-road); stroke-width: 4"></path>
+<path d="M152 0 L170 300" style="fill: none; stroke: var(--map-road); stroke-width: 4"></path>
+<path d="M0 176 L200 154" style="fill: none; stroke: var(--map-road); stroke-width: 4"></path>
+<path d="M22 0 L36 300" style="fill: none; stroke: var(--map-road); stroke-width: 3"></path>
+</svg>
+<div style="position: absolute; left: 10px; right: 10px; top: 28px; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--screen-line); background: var(--screen-card); box-shadow: 0 4px 12px rgba(0,0,0,0.10); display: flex; align-items: center; gap: 7px; font-size: 9.5px; color: var(--fg-3)"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>Search area or PIN code</div>
+<span style="position: absolute; left: 80px; top: 150px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); border: 2px solid #FFFFFF; box-shadow: 0 0 0 8px var(--blue-halo)"></span>
+<span style="position: absolute; left: 34px; top: 86px; width: 18px; height: 18px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid var(--screen-card); box-shadow: 0 2px 6px rgba(0,0,0,0.25)"></span>
+<span style="position: absolute; left: 104px; top: 192px; width: 18px; height: 18px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 2px solid var(--screen-card); box-shadow: 0 2px 6px rgba(0,0,0,0.25)"></span>
+<span style="position: absolute; left: 134px; top: 118px; width: 24px; height: 24px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 3px solid var(--screen-card); box-shadow: 0 3px 10px rgba(0,0,0,0.3)"></span>
+<span style="position: absolute; left: 106px; top: 88px; padding: 3px 8px; border-radius: 6px; background: var(--screen-card); border: 1px solid var(--screen-line); font-size: 8.5px; font-weight: 600; color: var(--fg); box-shadow: 0 2px 8px rgba(0,0,0,0.12)">City Paint Centre</span>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 196px; padding: 8px 12px 12px; border-radius: 20px 20px 0 0; border-top: 1px solid var(--screen-line); background: var(--screen-card); box-shadow: 0 -8px 24px rgba(0,0,0,0.12)">
+<div style="width: 30px; height: 4px; margin: 0 auto; border-radius: 2px; background: var(--screen-line)"></div>
+<div style="margin-top: 10px; display: flex; align-items: baseline; justify-content: space-between">
+<span style="font-size: 12.5px; font-weight: 600; color: var(--fg)">Stores near you</span>
+<span style="font-size: 9.5px; color: var(--fg-3)">3 nearby</span>
+</div>
+<div style="margin-top: 10px; padding: 10px; border-radius: 12px; border: 1px solid var(--screen-line); background: var(--screen)">
+<div style="display: flex; flex-direction: column; line-height: 1.35">
+<span style="font-size: 11.5px; font-weight: 600; color: var(--fg)">City Paint Centre</span>
+<span style="display: flex; align-items: center; gap: 5px; font-size: 9.5px; color: var(--fg-3)"><span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent)"></span>Open · 2.4 km</span>
+</div>
+<div style="margin-top: 10px; display: flex; gap: 6px">
+<span style="flex: 1; height: 28px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 10px; font-weight: 600"><svg class="ic" width="11" height="11" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8-8-2z"></path></svg>Directions</span>
+<span style="width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--screen-line); color: var(--fg-2); display: flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"></circle><circle cx="6" cy="12" r="2.5"></circle><circle cx="18" cy="19" r="2.5"></circle><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"></path></svg></span>
+</div>
+</div>
+<div style="margin-top: 10px; display: flex; align-items: center; gap: 10px">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="12" height="12" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span>
+<div style="display: flex; flex-direction: column; line-height: 1.3">
+<span style="font-size: 11px; font-weight: 600; color: var(--fg)">Home Décor Hub</span>
+<span style="font-size: 9.5px; color: var(--fg-3)">Open · 3.1 km</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<span style="position: relative; margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.04em; color: var(--fg-3); text-align: center">Concept screens · replace with real app screenshots</span>
+</div>
+</article>
+
+<!-- additional projects -->
+<div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 24px">
+
+<article style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden">
+<div aria-hidden="true" style="height: 340px; display: flex; align-items: center; justify-content: center; background-color: var(--bg-2); background-image: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 11px); border-bottom: 1px solid var(--border)">
+<div style="width: 150px; height: 296px; border-radius: 26px; border: 1.5px dashed var(--border-2); background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--fg-3)"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg><span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase">[Screenshot]</span></div>
+</div>
+<div style="flex: 1; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">02</span> · Computer vision</span>
+<h3 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--fg)">[Project name]</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">[One-line summary, for example an Android experiment using OpenCV for on-device image processing.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">OpenCV</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Kotlin</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Android SDK</span>
+</div>
+<div style="margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 24px">
+<a href="#projects" style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none">Source code <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+<a href="#projects" style="display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--fg-2); text-decoration: none">Details <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</article>
+
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+<article style="display: flex; flex-wrap: wrap; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden">
+<div aria-hidden="true" style="flex: 1 1 180px; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background-color: var(--bg-2); background-image: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 11px); color: var(--fg-3)">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: var(--tile-violet); color: var(--violet); display: flex; align-items: center; justify-content: center"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l10 5-10 5L2 7l10-5z"></path><path d="M2 12l10 5 10-5"></path><path d="M2 17l10 5 10-5"></path></svg></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase">[Screenshot]</span>
+</div>
+<div style="flex: 999 1 260px; min-width: 0; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">03</span> · Cross-platform</span>
+<h3 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--fg)">[Project name]</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">[One-line summary of a Flutter or FlutterFlow build.]</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Flutter</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">FlutterFlow</span>
+</div>
+<a href="#projects" style="margin-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none">Details <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+
+<article style="position: relative; flex: 1; padding: 28px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; display: flex; flex-direction: column; gap: 12px">
+<span aria-hidden="true" style="position: absolute; right: 20px; top: 6px; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 128px; font-weight: 600; line-height: 1; letter-spacing: -0.06em; color: var(--surface-2)">04</span>
+<span aria-hidden="true" style="position: relative; width: 48px; height: 48px; border-radius: 12px; background: var(--tile-blue); color: var(--blue); display: flex; align-items: center; justify-content: center"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"></path><path d="M12 22V12"></path><path d="M21 7l-9 5-9-5"></path></svg></span>
+<span style="position: relative; margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">04</span> · Augmented reality</span>
+<h3 style="position: relative; margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; color: var(--fg)">[Project name]</h3>
+<p style="position: relative; margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">[One-line summary of an AR prototype and what it explores.]</p>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Augmented Reality</span>
+<span style="padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-2); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--fg-2)">Android</span>
+</div>
+<a href="#projects" style="position: relative; margin-top: auto; padding-top: 4px; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; color: var(--fg); text-decoration: none">Details <svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</article>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" style="padding: var(--s-secY) var(--s-padX); background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">04</span><span>Skills</span><span aria-hidden="true" style="flex: 1; height: 1px; background: var(--border)"></span></div>
+<div style="margin-top: var(--s-headGap); display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 1 1 300px; min-width: 0; max-width: 400px; display: flex; flex-direction: column; gap: 20px">
+<h2 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--s-h2); line-height: 1.08; letter-spacing: -0.035em; color: var(--fg)">Technical toolkit.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: var(--fg-2)">The languages, frameworks and tools I rely on to design, build and ship native Android apps.</p>
+<div style="margin-top: 8px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: var(--fg-2)">
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 26px; height: 16px; border-radius: 5px; border: 1px solid var(--accent-line); background: var(--accent-soft)"></span>Primary languages</span>
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 26px; height: 16px; border-radius: 5px; border: 1px solid var(--border-2); background: var(--surface)"></span>Production experience</span>
+<span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 26px; height: 16px; border-radius: 5px; border: 1px dashed var(--border-2)"></span>Exploring</span>
+</div>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; border-bottom: 1px solid var(--border)">
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 26px 0; border-top: 1px solid var(--border)">
+<div style="flex: 1 1 200px; max-width: 260px; display: flex; gap: 16px">
+<span style="padding-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">01</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg)">Android</span><span style="font-size: 13.5px; color: var(--fg-3)">Native platform &amp; UI</span></div>
+</div>
+<div style="flex: 999 1 320px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px">
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--accent-line); background: var(--accent-soft); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg)">Kotlin</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--accent-line); background: var(--accent-soft); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg)">Java</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Android SDK</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Android Jetpack</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Jetpack Compose</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 26px 0; border-top: 1px solid var(--border)">
+<div style="flex: 1 1 200px; max-width: 260px; display: flex; gap: 16px">
+<span style="padding-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">02</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg)">Architecture</span><span style="font-size: 13.5px; color: var(--fg-3)">Structure &amp; concurrency</span></div>
+</div>
+<div style="flex: 999 1 320px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px">
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">MVVM</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Clean Architecture</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Coroutines</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">RxJava</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Dagger</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 26px 0; border-top: 1px solid var(--border)">
+<div style="flex: 1 1 200px; max-width: 260px; display: flex; gap: 16px">
+<span style="padding-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">03</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg)">Backend Integration</span><span style="font-size: 13.5px; color: var(--fg-3)">Networking &amp; services</span></div>
+</div>
+<div style="flex: 999 1 320px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px">
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">REST APIs</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Retrofit</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">JSON</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Firebase</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 26px 0; border-top: 1px solid var(--border)">
+<div style="flex: 1 1 200px; max-width: 260px; display: flex; gap: 16px">
+<span style="padding-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">04</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg)">Tools</span><span style="font-size: 13.5px; color: var(--fg-3)">Build &amp; collaboration</span></div>
+</div>
+<div style="flex: 999 1 320px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px">
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Android Studio</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Gradle</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Git</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px solid var(--border-2); background: var(--surface); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">GitHub</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px 32px; padding: 26px 0; border-top: 1px solid var(--border)">
+<div style="flex: 1 1 200px; max-width: 260px; display: flex; gap: 16px">
+<span style="padding-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">05</span>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg)">Additional</span><span style="font-size: 13.5px; color: var(--fg-3)">Beyond native</span></div>
+</div>
+<div style="flex: 999 1 320px; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px">
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px dashed var(--border-2); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Flutter</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px dashed var(--border-2); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">FlutterFlow</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px dashed var(--border-2); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">OpenCV</span>
+<span style="padding: 7px 12px; border-radius: 7px; border: 1px dashed var(--border-2); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--fg-2)">Augmented Reality fundamentals</span>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ ENGINEERING HIGHLIGHTS ============ -->
+<section id="highlights" style="padding: var(--s-secY) var(--s-padX)">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">05</span><span>Highlights</span><span aria-hidden="true" style="flex: 1; height: 1px; background: var(--border)"></span></div>
+<div style="margin-top: var(--s-headGap); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px">
+<h2 style="margin: 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--s-h2); line-height: 1.08; letter-spacing: -0.035em; color: var(--fg)">Engineering highlights.</h2>
+<p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 1.6; color: var(--fg-2)">Where I've focused my effort in production Android work, described plainly and without vanity metrics.</p>
+</div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1px; border-radius: 16px; border: 1px solid var(--border); background: var(--border); overflow: hidden">
+
+<div style="padding: var(--s-cellPad); background: var(--bg); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 18a9 9 0 1 1 17 0"></path><path d="M12 14l4-4"></path><circle cx="12" cy="14" r="1"></circle></svg></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">01</span></div>
+<h3 style="margin: 8px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg)">Performance optimization</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">Profiling rendering, memory and network paths to keep apps fast and responsive.</p>
+</div>
+
+<div style="padding: var(--s-cellPad); background: var(--bg); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">02</span></div>
+<h3 style="margin: 8px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg)">Faster loading experience</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">Rethinking how screens fetch data and show progress, so people wait less and see content sooner.</p>
+</div>
+
+<div style="padding: var(--s-cellPad); background: var(--bg); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"></path><path d="M3 21v-5h5"></path><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"></path><path d="M21 3v5h-5"></path></svg></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">03</span></div>
+<h3 style="margin: 8px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg)">Efficient data synchronization</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">Keeping local data and remote sources consistent, so the app stays useful on unreliable networks.</p>
+</div>
+
+<div style="padding: var(--s-cellPad); background: var(--bg); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"></path><path d="M3 8v8l9 5 9-5V8"></path><path d="M12 13v8"></path></svg></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">04</span></div>
+<h3 style="margin: 8px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg)">Production feature delivery</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">Taking user-facing features from requirement to release inside live applications.</p>
+</div>
+
+<div style="padding: var(--s-cellPad); background: var(--bg); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6"></path><path d="M15 2v6"></path><path d="M6 8h12v3a6 6 0 0 1-12 0V8z"></path><path d="M12 17v5"></path></svg></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">05</span></div>
+<h3 style="margin: 8px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg)">Backend integration</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">Connecting apps to REST APIs and Firebase with careful parsing and error handling.</p>
+</div>
+
+<div style="padding: var(--s-cellPad); background: var(--bg); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 5-10 5L2 7l10-5z"></path><path d="M2 12l10 5 10-5"></path><path d="M2 17l10 5 10-5"></path></svg></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">06</span></div>
+<h3 style="margin: 8px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: var(--fg)">Maintainable architecture</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: var(--fg-2)">MVVM and Clean Architecture boundaries that keep code easy to test and change.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="padding: 0 var(--s-padX) var(--s-secY)">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="position: relative; overflow: hidden; border-radius: var(--s-panelRadius); border: 1px solid var(--border); background: var(--surface); box-shadow: var(--shadow)">
+<div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse 60% 70% at 0% 0%, #000 0%, transparent 70%)"></div>
+<div aria-hidden="true" style="position: absolute; right: -180px; top: -220px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, var(--glow) 0%, transparent 65%)"></div>
+<div style="position: relative; padding: var(--s-contactPad); display: flex; flex-wrap: wrap; gap: 48px 64px">
+
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)"><span style="color: var(--accent)">06</span><span>Contact</span></div>
+<h2 style="margin: 24px 0 0; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: var(--s-contactH); line-height: 1.04; letter-spacing: -0.04em; color: var(--fg); text-wrap: balance">Let's Build Something <span style="color: var(--accent)">Great.</span></h2>
+<p style="margin: 20px 0 0; max-width: 480px; font-size: 17px; line-height: 1.65; color: var(--fg-2)">I'm always interested in connecting with engineering teams, discussing interesting mobile development challenges, and exploring new opportunities.</p>
+<ul style="margin: 36px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border)">
+<li style="border-bottom: 1px solid var(--border)"><a href="mailto:your.email@example.com" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; color: var(--fg); text-decoration: none"><span style="flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--fg-2); display: flex; align-items: center; justify-content: center"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Email</span><span style="font-size: 15.5px; font-weight: 500; overflow-wrap: anywhere">[your.email@example.com]</span></span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a></li>
+<li style="border-bottom: 1px solid var(--border)"><a href="#contact" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; color: var(--fg); text-decoration: none"><span style="flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--fg-2); display: flex; align-items: center; justify-content: center"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">LinkedIn</span><span style="font-size: 15.5px; font-weight: 500; overflow-wrap: anywhere">linkedin.com/in/[username]</span></span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a></li>
+<li style="border-bottom: 1px solid var(--border)"><a href="#contact" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; color: var(--fg); text-decoration: none"><span style="flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--fg-2); display: flex; align-items: center; justify-content: center"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6"></path><path d="M16 6l6 6-6 6"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">GitHub</span><span style="font-size: 15.5px; font-weight: 500; overflow-wrap: anywhere">github.com/[username]</span></span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a></li>
+<li style="border-bottom: 1px solid var(--border)"><a href="#resume" style="display: flex; align-items: center; gap: 16px; padding: 14px 0; color: var(--fg); text-decoration: none"><span style="flex: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--fg-2); display: flex; align-items: center; justify-content: center"><svg class="ic" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h6"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Resume</span><span style="font-size: 15.5px; font-weight: 500">Download PDF <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 400; color: var(--fg-3)">· [Updated MMM YYYY]</span></span></span><svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></a></li>
+</ul>
+<div style="margin-top: 24px; display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--fg-2)"><span aria-hidden="true" style="flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft)"></span>Open to opportunities · Delhi NCR, India (IST)</div>
+</div>
+
+<form id="contact-form" aria-label="Contact form" style="flex: 1 1 380px; min-width: 0; align-self: flex-start; padding: var(--s-formPad); border-radius: 16px; border: 1px solid var(--border); background: var(--bg); display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 21px; font-weight: 600; letter-spacing: -0.015em; color: var(--fg)">Send a message</span>
+<span style="font-size: 14px; color: var(--fg-3)">I'll reply by email.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="cf-name" style="font-size: 13px; font-weight: 500; color: var(--fg-2)">Name</label>
+<input id="cf-name" name="name" required type="text" placeholder="Your name" style="width: 100%; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--surface); color: var(--fg); font-family: inherit; font-size: 15px">
+</div>
+<div style="flex: 1 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<label for="cf-email" style="font-size: 13px; font-weight: 500; color: var(--fg-2)">Email</label>
+<input id="cf-email" name="email" required type="email" placeholder="you@company.com" style="width: 100%; height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--surface); color: var(--fg); font-family: inherit; font-size: 15px">
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="cf-message" style="font-size: 13px; font-weight: 500; color: var(--fg-2)">Message</label>
+<textarea id="cf-message" name="message" required rows="5" placeholder="Tell me about the role, team or project." style="width: 100%; min-height: 140px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--surface); color: var(--fg); font-family: inherit; font-size: 15px; line-height: 1.5; resize: vertical"></textarea>
+</div>
+<button type="submit" style="height: 50px; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Send message <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></button>
+<span style="font-size: 13px; line-height: 1.5; color: var(--fg-3); text-align: center">Prefer email? Write to [your.email@example.com]</span>
+</form>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="padding: 0 var(--s-padX); background: var(--bg-2); border-top: 1px solid var(--border)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 0 36px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 28px 48px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-2); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.04em; line-height: 1"><span style="color: var(--fg)">S</span><span style="color: var(--accent); margin-left: -1px">S</span></span>
+<div style="display: flex; flex-direction: column; line-height: 1.35">
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; color: var(--fg)">Shubham Singh</span>
+<span style="font-size: 14px; color: var(--fg-2)">Senior Android Developer · Delhi NCR, India</span>
+</div>
+</div>
+<nav aria-label="Social" style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#contact" style="height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--border-2); color: var(--fg); font-size: 14px; font-weight: 500; text-decoration: none">LinkedIn <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+<a href="#contact" style="height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--border-2); color: var(--fg); font-size: 14px; font-weight: 500; text-decoration: none">GitHub <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+<a href="mailto:your.email@example.com" style="height: 40px; padding: 0 14px; display: flex; align-items: center; gap: 8px; border-radius: 10px; border: 1px solid var(--border-2); color: var(--fg); font-size: 14px; font-weight: 500; text-decoration: none">Email <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a>
+</nav>
+</div>
+<div style="padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: var(--fg-3)">
+<span>© 2026 Shubham Singh. All rights reserved.</span>
+<a href="#top" style="display: flex; align-items: center; gap: 6px; color: var(--fg-2); text-decoration: none">Back to top <svg class="ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg></a>
+</div>
+</div>
+</footer>
+
+<!-- ============ MOBILE MENU (open state) ============ -->
+<div id="mobile-menu" hidden>
+<div role="dialog" aria-label="Site menu" style="position: fixed; inset: 0; height: 100dvh; overflow-y: auto; z-index: 50; padding: 0 20px 28px; background: var(--bg); display: flex; flex-direction: column">
+<div style="height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--border)">
+<a href="#top" aria-label="Shubham Singh, home" style="display: flex; align-items: center; gap: 12px; color: var(--fg); text-decoration: none">
+<span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border-2); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.04em; line-height: 1"><span style="color: var(--fg)">S</span><span style="color: var(--accent); margin-left: -1px">S</span></span>
+<span style="font-family: 'Instrument Sans', 'Inter', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: -0.01em">Shubham Singh</span>
+</a>
+<button type="button" id="menu-close" aria-label="Close menu" style="width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 1px solid var(--border-2); background: var(--surface); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
+</div>
+<nav aria-label="Mobile" style="margin-top: 16px; display: flex; flex-direction: column">
+<a href="#top" aria-current="page" style="display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); color: var(--fg); text-decoration: none"><span style="width: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent)">01</span><span style="flex: 1; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2">Home</span><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent)"></span></a>
+<a href="#about" style="display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); color: var(--fg); text-decoration: none"><span style="width: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">02</span><span style="flex: 1; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2">About</span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a href="#experience" style="display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); color: var(--fg); text-decoration: none"><span style="width: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">03</span><span style="flex: 1; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2">Experience</span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a href="#projects" style="display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); color: var(--fg); text-decoration: none"><span style="width: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">04</span><span style="flex: 1; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2">Projects</span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a href="#skills" style="display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); color: var(--fg); text-decoration: none"><span style="width: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">05</span><span style="flex: 1; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2">Skills</span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a href="#contact" style="display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); color: var(--fg); text-decoration: none"><span style="width: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-3)">06</span><span style="flex: 1; font-family: 'Instrument Sans', 'Inter', sans-serif; font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2">Contact</span><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--fg-3)"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+</nav>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3)">Appearance</span>
+<div role="group" aria-label="Color theme" style="display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2)">
+<button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false" style="height: 38px; padding: 0 14px; border: 0; border-radius: 999px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 500;"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>Light</button>
+<button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false" style="height: 38px; padding: 0 14px; border: 0; border-radius: 999px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: inherit; font-size: 13.5px; font-weight: 500;"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg>Dark</button>
+</div>
+</div>
+<a href="#resume" style="height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600; text-decoration: none">Download Resume <svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></a>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--fg-2)"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: var(--accent)"></span>Open to opportunities</span>
+<div style="display: flex; gap: 16px; font-size: 13.5px; font-weight: 500">
+<a href="#contact" style="color: var(--fg); text-decoration: none">LinkedIn</a>
+<a href="#contact" style="color: var(--fg); text-decoration: none">GitHub</a>
+<a href="mailto:your.email@example.com" style="color: var(--fg); text-decoration: none">Email</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>
